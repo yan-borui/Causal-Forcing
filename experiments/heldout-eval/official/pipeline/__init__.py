@@ -9,5 +9,5 @@ __all__ = [
     "BidirectionalInferencePipeline",
     "CausalDiffusionInferencePipeline",
     "CausalInferencePipeline",
-    "RollingForcingTrainingPipeline",
+    "RollingForcingTrainingPipeline"
 ]

@@ -2,13 +2,11 @@ import gc
 import logging
 from utils.dataset import cycle
 from utils.dataset import LatentLMDBDataset
-from utils.distributed import (
-    EMA_FSDP,
-    fsdp_wrap,
-    fsdp_state_dict,
-    launch_distributed_job,
+from utils.distributed import EMA_FSDP, fsdp_wrap, fsdp_state_dict, launch_distributed_job
+from utils.misc import (
+    set_seed,
+    merge_dict_list
 )
-from utils.misc import set_seed, merge_dict_list
 import torch.distributed as dist
 from omegaconf import OmegaConf
 import torch
@@ -16,6 +14,7 @@ import wandb
 import time
 import os
 from model import NaiveConsistency
+
 
 
 class Trainer:
@@ -53,7 +52,7 @@ class Trainer:
                 mode="online",
                 entity=config.wandb_entity,
                 project=config.wandb_project,
-                dir=config.wandb_save_dir,
+                dir=config.wandb_save_dir
             )
 
         self.output_path = config.logdir
@@ -66,15 +65,15 @@ class Trainer:
             sharding_strategy=config.sharding_strategy,
             mixed_precision=config.mixed_precision,
             wrap_strategy=config.generator_fsdp_wrap_strategy,
-            cpu_offload=True,
+            cpu_offload=True
         )
-
+        
         self.model.generator_ema = fsdp_wrap(
             self.model.generator_ema,
             sharding_strategy=config.sharding_strategy,
             mixed_precision=config.mixed_precision,
             wrap_strategy=config.generator_fsdp_wrap_strategy,
-            cpu_offload=True,
+            cpu_offload=True
         )
 
         self.model.teacher = fsdp_wrap(
@@ -82,7 +81,7 @@ class Trainer:
             sharding_strategy=config.sharding_strategy,
             mixed_precision=config.mixed_precision,
             wrap_strategy=config.real_score_fsdp_wrap_strategy,
-            cpu_offload=True,
+            cpu_offload=True
         )
 
         self.model.text_encoder = fsdp_wrap(
@@ -90,43 +89,42 @@ class Trainer:
             sharding_strategy=config.sharding_strategy,
             mixed_precision=config.mixed_precision,
             wrap_strategy=config.text_encoder_fsdp_wrap_strategy,
-            cpu_offload=True,
+            cpu_offload=True
         )
 
+        
         self.generator_optimizer = torch.optim.AdamW(
-            [
-                param
-                for param in self.model.generator.parameters()
-                if param.requires_grad
-            ],
+            [param for param in self.model.generator.parameters()
+             if param.requires_grad],
             lr=config.lr,
             betas=(config.beta1, config.beta2),
-            weight_decay=config.weight_decay,
+            weight_decay=config.weight_decay
         )
 
-        self.generator_ema = EMA_FSDP(
-            self.model.generator, decay=self.config.ema_weight
-        )
-
+        self.generator_ema = EMA_FSDP(self.model.generator, decay=self.config.ema_weight)
+        
         # Step 3: Initialize the dataloader
-
-        dataset = LatentLMDBDataset(config.data_path, max_pair=int(1e8))
-
+ 
+        dataset = LatentLMDBDataset(
+            config.data_path, max_pair=int(1e8))
+        
         sampler = torch.utils.data.distributed.DistributedSampler(
-            dataset, shuffle=True, drop_last=True
-        )
+            dataset, shuffle=True, drop_last=True)
         dataloader = torch.utils.data.DataLoader(
-            dataset, batch_size=config.batch_size, sampler=sampler, num_workers=8
-        )
+            dataset,
+            batch_size=config.batch_size,
+            sampler=sampler,
+            num_workers=8)
 
         if dist.get_rank() == 0:
             print("DATASET SIZE %d" % len(dataset))
         self.dataloader = cycle(dataloader)
 
+        
         ##############################################################################################################
         # 6. Set up EMA parameter containers
-        rename_param = lambda name: (
-            name.replace("_fsdp_wrapped_module.", "")
+        rename_param = (
+            lambda name: name.replace("_fsdp_wrapped_module.", "")
             .replace("_checkpoint_wrapped_module.", "")
             .replace("_orig_mod.", "")
         )
@@ -166,24 +164,30 @@ class Trainer:
                         k = k.replace("model._fsdp_wrapped_module.", "model.", 1)
                     fixed[k] = v
                 state_dict = fixed
-
-            self.model.generator.load_state_dict(state_dict, strict=True)
-            self.model.teacher.load_state_dict(state_dict, strict=True)
+                
+                
+            self.model.generator.load_state_dict(
+                state_dict, strict=True
+            )
+            self.model.teacher.load_state_dict(
+                state_dict, strict=True
+            )
 
         #############################################################################################################
         self.max_grad_norm_generator = getattr(config, "max_grad_norm_generator", 10.0)
         self.max_grad_norm_critic = getattr(config, "max_grad_norm_critic", 10.0)
         self.previous_time = None
+        
+        
 
     def save(self):
         print("Start gathering distributed model states...")
-        generator_state_dict = fsdp_state_dict(self.model.generator)
+        generator_state_dict = fsdp_state_dict(
+            self.model.generator)
 
         if self.config.ema_start_step < self.step:
             state_dict = {
-                "generator_ema": self.generator_ema.full_state_dict(
-                    self.model.generator
-                ),
+                "generator_ema": self.generator_ema.full_state_dict(self.model.generator),
             }
         else:
             state_dict = {
@@ -191,23 +195,14 @@ class Trainer:
             }
 
         if self.is_main_process:
-            os.makedirs(
-                os.path.join(self.output_path, f"checkpoint_model_{self.step:06d}"),
-                exist_ok=True,
-            )
-            torch.save(
-                state_dict,
-                os.path.join(
-                    self.output_path, f"checkpoint_model_{self.step:06d}", "model.pt"
-                ),
-            )
-            print(
-                "Model saved to",
-                os.path.join(
-                    self.output_path, f"checkpoint_model_{self.step:06d}", "model.pt"
-                ),
-            )
+            os.makedirs(os.path.join(self.output_path,
+                        f"checkpoint_model_{self.step:06d}"), exist_ok=True)
+            torch.save(state_dict, os.path.join(self.output_path,
+                       f"checkpoint_model_{self.step:06d}", "model.pt"))
+            print("Model saved to", os.path.join(self.output_path,
+                  f"checkpoint_model_{self.step:06d}", "model.pt"))
 
+            
     def fwdbwd_one_step(self, batch, clean_latent=None):
         self.model.eval()
 
@@ -222,18 +217,15 @@ class Trainer:
 
         # Step 2: Extract the conditional infos
         with torch.no_grad():
-            conditional_dict = self.model.text_encoder(text_prompts=text_prompts)
+            conditional_dict = self.model.text_encoder(
+                text_prompts=text_prompts)
 
             if not getattr(self, "unconditional_dict", None):
                 unconditional_dict = self.model.text_encoder(
-                    text_prompts=[self.config.negative_prompt] * batch_size
-                )
-                unconditional_dict = {
-                    k: v.detach() for k, v in unconditional_dict.items()
-                }
-                self.unconditional_dict = (
-                    unconditional_dict  # cache the unconditional_dict
-                )
+                    text_prompts=[self.config.negative_prompt] * batch_size)
+                unconditional_dict = {k: v.detach()
+                                      for k, v in unconditional_dict.items()}
+                self.unconditional_dict = unconditional_dict  # cache the unconditional_dict
             else:
                 unconditional_dict = self.unconditional_dict
 
@@ -242,46 +234,43 @@ class Trainer:
             conditional_dict=conditional_dict,
             unconditional_dict=unconditional_dict,
             clean_latent=clean_latent,
-            ema_model=self.generator_ema,
+            ema_model = self.generator_ema
         )
         generator_loss.backward()
         generator_grad_norm = self.model.generator.clip_grad_norm_(
-            self.max_grad_norm_generator
-        )
+            self.max_grad_norm_generator)
 
-        generator_log_dict.update(
-            {
-                "generator_loss": generator_loss,
-                "generator_grad_norm": generator_grad_norm,
-            }
-        )
+        generator_log_dict.update({"generator_loss": generator_loss,
+                                    "generator_grad_norm": generator_grad_norm})
 
         return generator_log_dict
+        
+
+   
 
     def train(self):
         start_step = self.step
 
         while True:
+
             self.generator_optimizer.zero_grad(set_to_none=True)
 
             batch = next(self.dataloader)
-            generator_log_dict = self.fwdbwd_one_step(
-                batch, clean_latent=batch["clean_latent"]
-            )
+            generator_log_dict = self.fwdbwd_one_step(batch, clean_latent=batch["clean_latent"])
+            
 
             self.generator_optimizer.step()
             if self.generator_ema is not None:
                 self.generator_ema.update(self.model.generator)
+            
+              
 
             # Increment the step since we finished gradient update
             self.step += 1
 
+           
             # Save the model
-            if (
-                (not self.config.no_save)
-                and (self.step - start_step) > 0
-                and self.step % self.config.log_iters == 0
-            ):
+            if (not self.config.no_save) and (self.step - start_step) > 0 and self.step % self.config.log_iters == 0:
                 torch.cuda.empty_cache()
                 self.save()
                 torch.cuda.empty_cache()
@@ -290,15 +279,13 @@ class Trainer:
             if self.is_main_process:
                 wandb_loss_dict = {}
                 wandb_loss_dict.update(
-                    {
-                        "generator_loss": generator_log_dict["generator_loss"]
-                        .mean()
-                        .item(),
-                        "generator_grad_norm": generator_log_dict["generator_grad_norm"]
-                        .mean()
-                        .item(),
-                    }
-                )
+                        {
+                            "generator_loss": generator_log_dict["generator_loss"].mean().item(),
+                            "generator_grad_norm": generator_log_dict["generator_grad_norm"].mean().item()
+                        }
+                    )
+
+              
 
                 if not self.disable_wandb:
                     wandb.log(wandb_loss_dict, step=self.step)
@@ -315,8 +302,5 @@ class Trainer:
                     self.previous_time = current_time
                 else:
                     if not self.disable_wandb:
-                        wandb.log(
-                            {"per iteration time": current_time - self.previous_time},
-                            step=self.step,
-                        )
+                        wandb.log({"per iteration time": current_time - self.previous_time}, step=self.step)
                     self.previous_time = current_time

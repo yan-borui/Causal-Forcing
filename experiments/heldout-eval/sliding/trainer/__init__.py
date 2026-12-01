@@ -9,5 +9,5 @@ __all__ = [
     "GANTrainer",
     "ODETrainer",
     "ScoreDistillationTrainer",
-    "ConsistencyDistillationTrainer",
+    "ConsistencyDistillationTrainer"
 ]

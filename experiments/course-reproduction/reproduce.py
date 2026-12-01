@@ -1,5 +1,4 @@
 """Rebuild course tables offline, using an isolated copy of the archived measurements."""
-
 import argparse
 import csv
 import filecmp
@@ -19,13 +18,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 def short_video_table(stage):
     folder = stage / "results"
-    prompts = [
-        s.strip()
-        for s in (folder / "text_align.txt")
-        .read_text(encoding="utf-8-sig")
-        .splitlines()
-        if s.strip()
-    ]
+    prompts = [s.strip() for s in (folder / "text_align.txt").read_text(encoding="utf-8-sig").splitlines() if s.strip()]
     prefixes = [s[:100] for s in prompts]
     if len(prompts) != 100 or len(set(prefixes)) != 100:
         raise ValueError("Expected 100 distinct prompt prefixes")
@@ -33,34 +26,21 @@ def short_video_table(stage):
     for group in ("reference", "generated"):
         for model in ("causal-forcing", "self-forcing"):
             filename = folder / "raw" / f"{group}-{model}.json"
-            fraction, rows = json.loads(filename.read_text(encoding="utf-8"))[
-                "dynamic_degree"
-            ]
-            by_prompt = {
-                PurePosixPath(r["video_path"]).stem: r["video_results"] for r in rows
-            }
+            fraction, rows = json.loads(filename.read_text(encoding="utf-8"))["dynamic_degree"]
+            by_prompt = {PurePosixPath(r["video_path"]).stem: r["video_results"] for r in rows}
             if len(rows) != 100 or set(by_prompt) != set(prefixes):
                 raise ValueError(f"Prompt identity mismatch in {filename.name}")
             values = [by_prompt[key] for key in prefixes]
-            if (
-                any(type(v) is not bool for v in values)
-                or abs(sum(values) / 100 - fraction) > 1e-9
-            ):
-                raise ValueError(
-                    f"Per-video decisions differ from {filename.name}'s aggregate"
-                )
+            if any(type(v) is not bool for v in values) or abs(sum(values)/100 - fraction) > 1e-9:
+                raise ValueError(f"Per-video decisions differ from {filename.name}'s aggregate")
             columns[f"{group}_{model.replace('-', '_')}"] = values
             summary.append((group, model, sum(values), len(values), fraction))
-    with (folder / "per-prompt.csv").open(
-        "w", newline="", encoding="utf-8-sig"
-    ) as stream:
+    with (folder / "per-prompt.csv").open("w", newline="", encoding="utf-8-sig") as stream:
         writer = csv.writer(stream)
         writer.writerow(["prompt_id", "prompt", *columns])
         for i, prompt in enumerate(prompts):
-            writer.writerow([i + 1, prompt, *(int(col[i]) for col in columns.values())])
-    with (folder / "short-summary.csv").open(
-        "w", newline="", encoding="utf-8"
-    ) as stream:
+            writer.writerow([i+1, prompt, *(int(col[i]) for col in columns.values())])
+    with (folder / "short-summary.csv").open("w", newline="", encoding="utf-8") as stream:
         writer = csv.writer(stream)
         writer.writerow(["source", "model", "positive", "n", "dynamic_degree"])
         writer.writerows(summary)
@@ -68,21 +48,14 @@ def short_video_table(stage):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument(
-        "--output",
-        type=Path,
-        default=ROOT / "recomputed",
-        help="Destination for fresh tables",
-    )
+    parser.add_argument("--output", type=Path, default=ROOT / "recomputed", help="Destination for fresh tables")
     output = parser.parse_args().output.resolve()
     if output == ROOT or output in ROOT.parents:
         raise ValueError("Choose a separate output directory")
     output.parent.mkdir(parents=True, exist_ok=True)
     inputs = set(cpu_files(ROOT))
     env = {**os.environ, "PYTHONUTF8": "1", "PYTHONDONTWRITEBYTECODE": "1"}
-    with tempfile.TemporaryDirectory(
-        prefix="course-recompute-", dir=output.parent
-    ) as temp:
+    with tempfile.TemporaryDirectory(prefix="course-recompute-", dir=output.parent) as temp:
         stage = Path(temp) / "inputs"
         for rel in inputs:
             dest = stage / rel
@@ -110,26 +83,13 @@ def main():
         for entry, *args in commands:
             script = stage / entry
             print(f"Recomputing {entry} {' '.join(args)}", flush=True)
-            subprocess.run(
-                [sys.executable, str(script), *args],
-                cwd=script.parent,
-                env=env,
-                check=True,
-            )
-        tables = sorted(
-            p.relative_to(stage)
-            for p in stage.rglob("*")
-            if p.suffix in {".csv", ".json"} and p.relative_to(stage) not in inputs
-        )
+            subprocess.run([sys.executable, str(script), *args], cwd=script.parent, env=env, check=True)
+        tables = sorted(p.relative_to(stage) for p in stage.rglob("*") if p.suffix in {".csv", ".json"}
+                        and p.relative_to(stage) not in inputs)
         if output.exists():
             existing = {p.relative_to(output) for p in output.rglob("*") if p.is_file()}
-            if existing != set(tables) or any(
-                not filecmp.cmp(output / run, stage / run, shallow=False)
-                for run in tables
-            ):
-                raise FileExistsError(
-                    f"Output differs from the new calculation. Choose another --output: {output}"
-                )
+            if existing != set(tables) or any(not filecmp.cmp(output/run, stage/run, shallow=False) for run in tables):
+                raise FileExistsError(f"Output differs from the new calculation. Choose another --output: {output}")
         else:
             ready = Path(temp) / "tables"
             for rel in tables:

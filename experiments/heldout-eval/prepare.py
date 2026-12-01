@@ -1,5 +1,4 @@
 """Snapshot the three archived inference implementations into this independent run."""
-
 import json
 import os
 import shutil
@@ -10,11 +9,7 @@ from pathlib import Path
 
 BASE = Path(__file__).resolve().parent
 ROOT = BASE.parent.parent
-ARCHIVES = {
-    "deep": "quota-study-20261124",
-    "sliding": "causal-sliding-21",
-    "official": "causal-official-30",
-}
+ARCHIVES = {"deep": "quota-study-20261124", "sliding": "causal-sliding-21", "official": "causal-official-30"}
 
 
 def copy_source(src, dst):
@@ -23,11 +18,7 @@ def copy_source(src, dst):
     with tempfile.TemporaryDirectory(dir=dst.parent) as tmp:
         staged = Path(tmp) / dst.name
         if src.is_dir():
-            shutil.copytree(
-                src,
-                staged,
-                ignore=shutil.ignore_patterns("__pycache__", "*.pyc", ".git"),
-            )
+            shutil.copytree(src, staged, ignore=shutil.ignore_patterns("__pycache__", "*.pyc", ".git"))
         else:
             shutil.copyfile(src, staged)
         staged.rename(dst)
@@ -62,9 +53,7 @@ def instrument_official(folder, source):
         stage['prefix_max_abs_vs_five_second'] = float(diff.max())
         stage['prefix_mean_abs_vs_five_second'] = float(diff.mean())
 """
-    updated = original.replace(anchor, anchor + extra).replace(
-        "len(rows)//2", "len({r['prompt'] for r in rows})"
-    )
+    updated = original.replace(anchor, anchor + extra).replace("len(rows)//2", "len({r['prompt'] for r in rows})")
     if filename.exists() and filename.read_text() != updated:
         raise ValueError("Independent official snapshot changed")
     if not filename.exists():
@@ -81,26 +70,14 @@ def main():
         directories = ["configs", "pipeline", "model", "trainer", "utils", "wan"]
         if branch != "official":
             directories.append("demo_utils")
-        scripts = {
-            "deep": [
-                "generate.py",
-                "cache_probe.py",
-                "quota_selection.py",
-                "paired_run.py",
-            ],
-            "sliding": ["generate_sliding.py", "generate_long.py"],
-            "official": [],
-        }
+        scripts = {"deep": ["generate.py", "cache_probe.py", "quota_selection.py", "paired_run.py"],
+                   "sliding": ["generate_sliding.py", "generate_long.py"], "official": []}
         for name in directories + scripts[branch]:
             copy_source(source / name, folder / name)
         if branch == "official":
             instrument_official(folder, source)
         link_resource(source / "wan_models", folder / "wan_models")
-        for sub in (
-            ("videos", "meta", "prefix", "traces")
-            if branch == "deep"
-            else ("videos", "meta")
-        ):
+        for sub in ("videos", "meta", "prefix", "traces") if branch == "deep" else ("videos", "meta"):
             (folder / "output" / sub).mkdir(parents=True, exist_ok=True)
     pilot = BASE.parent / "segment-pilot-20261124"
     for name in ("assets", "quality-deps"):
@@ -110,15 +87,10 @@ def main():
     for name in ("Causal-Forcing", "VBench", "DeepForcing"):
         repo = ROOT / "vendor" / name
         if (repo / ".git").exists():
-            versions["revisions"][name] = subprocess.check_output(
-                ["git", "-C", str(repo), "rev-parse", "HEAD"], text=True
-            ).strip()
+            versions["revisions"][name] = subprocess.check_output(["git", "-C", str(repo), "rev-parse", "HEAD"], text=True).strip()
     for name in ("causal_forcing.pt", "longvideo.pt"):
         weight = ROOT / "weights/chunkwise" / name
-        versions["weights"][name] = {
-            "file": str(weight.resolve(strict=True)),
-            "bytes": weight.stat().st_size,
-        }
+        versions["weights"][name] = {"file": str(weight.resolve(strict=True)), "bytes": weight.stat().st_size}
     versions["wan_models"] = str((BASE / "deep/wan_models").resolve(strict=True))
     output = BASE / "output"
     output.mkdir(exist_ok=True)

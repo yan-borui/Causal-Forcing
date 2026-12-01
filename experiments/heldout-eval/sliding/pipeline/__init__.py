@@ -5,7 +5,6 @@ from .causal_inference import CausalInferencePipeline
 from .self_forcing_training import SelfForcingTrainingPipeline
 from .teacher_forcing_training import TeacherForcingTrainingPipeline
 from .bidirectional_training import BidirectionalTrainingPipeline
-
 __all__ = [
     "BidirectionalDiffusionInferencePipeline",
     "BidirectionalInferencePipeline",
@@ -13,5 +12,5 @@ __all__ = [
     "CausalInferencePipeline",
     "SelfForcingTrainingPipeline",
     "TeacherForcingTrainingPipeline",
-    "BidirectionalTrainingPipeline",
+    "BidirectionalTrainingPipeline"
 ]

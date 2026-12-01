@@ -17,16 +17,15 @@ class ODERegression(BaseModel):
         """
         super().__init__(args, device)
         # Step 1: Initialize all models
-        self.generator = WanDiffusionWrapper(
-            **getattr(args, "model_kwargs", {}), is_causal=True
-        )
+        self.generator = WanDiffusionWrapper(**getattr(args, "model_kwargs", {}), is_causal=True)
         self.generator.model.requires_grad_(True)
         if getattr(args, "generator_ckpt", False):
             print(f"Loading pretrained generator from {args.generator_ckpt}")
             state_dict = torch.load(args.generator_ckpt, map_location="cpu")[
-                "generator"
-            ]
-            self.generator.load_state_dict(state_dict, strict=True)
+                'generator']
+            self.generator.load_state_dict(
+                state_dict, strict=True
+            )
 
         self.num_frame_per_block = getattr(args, "num_frame_per_block", 1)
 
@@ -41,11 +40,10 @@ class ODERegression(BaseModel):
 
         # Step 2: Initialize all hyperparameters
         self.timestep_shift = getattr(args, "timestep_shift", 1.0)
+        
 
     def _initialize_models(self, args, device):
-        self.generator = WanDiffusionWrapper(
-            **getattr(args, "model_kwargs", {}), is_causal=True
-        )
+        self.generator = WanDiffusionWrapper(**getattr(args, "model_kwargs", {}), is_causal=True)
         self.generator.model.requires_grad_(True)
 
         self.text_encoder = WanTextEncoder()
@@ -53,14 +51,12 @@ class ODERegression(BaseModel):
 
         self.vae = WanVAEWrapper()
         self.vae.requires_grad_(False)
-
+        
         self.scheduler = self.generator.get_scheduler()
         self.scheduler.timesteps = self.scheduler.timesteps.to(device)
 
     @torch.no_grad()
-    def _prepare_generator_input(
-        self, ode_latent: torch.Tensor, tf=False, causal=True
-    ) -> Tuple[torch.Tensor, torch.Tensor]:
+    def _prepare_generator_input(self, ode_latent: torch.Tensor, tf=False, causal = True) -> Tuple[torch.Tensor, torch.Tensor]:
         """
         Given a tensor containing the whole ODE sampling trajectories,
         randomly choose an intermediate timestep and return the latent as well as the corresponding timestep.
@@ -70,9 +66,7 @@ class ODERegression(BaseModel):
             - noisy_input: a tensor containing the selected latent [batch_size, num_frames, num_channels, height, width].
             - timestep: a tensor containing the corresponding timestep [batch_size].
         """
-        batch_size, num_denoising_steps, num_frames, num_channels, height, width = (
-            ode_latent.shape
-        )
+        batch_size, num_denoising_steps, num_frames, num_channels, height, width = ode_latent.shape
 
         # Step 1: Randomly choose a timestep for each frame
         uniform_timestep = True
@@ -82,27 +76,23 @@ class ODERegression(BaseModel):
             batch_size,
             num_frames,
             self.num_frame_per_block,
-            uniform_timestep=uniform_timestep,
+            uniform_timestep=uniform_timestep
         )
 
         if self.args.i2v:
             index[:, 0] = len(self.denoising_step_list) - 1
 
         noisy_input = torch.gather(
-            ode_latent,
-            dim=1,
-            index=index.reshape(batch_size, 1, num_frames, 1, 1, 1)
-            .expand(-1, -1, -1, num_channels, height, width)
-            .to(self.device),
+            ode_latent, dim=1,
+            index=index.reshape(batch_size, 1, num_frames, 1, 1, 1).expand(
+                -1, -1, -1, num_channels, height, width).to(self.device)
         ).squeeze(1)
 
         timestep = self.denoising_step_list[index].to(self.device)
 
         return noisy_input, timestep
 
-    def generator_loss(
-        self, ode_latent: torch.Tensor, conditional_dict: dict
-    ) -> Tuple[torch.Tensor, dict]:
+    def generator_loss(self, ode_latent: torch.Tensor, conditional_dict: dict) -> Tuple[torch.Tensor, dict]:
         """
         Generate image/videos from noisy latents and compute the ODE regression loss.
         Input:
@@ -117,31 +107,27 @@ class ODERegression(BaseModel):
         clean_latent = ode_latent[:, -1]
         target_latent = ode_latent[:, -2]
         ode_latent_valid = ode_latent[:, :-1]
-
+        
+            
         noisy_input, timestep = self._prepare_generator_input(
-            ode_latent=ode_latent_valid, tf=True, causal=True
-        )
-
+            ode_latent=ode_latent_valid, tf=True, causal = True)
+        
+        
         _, pred_image_or_video = self.generator(
             noisy_image_or_video=noisy_input,
             conditional_dict=conditional_dict,
             timestep=timestep,
-            clean_x=clean_latent,
+            clean_x = clean_latent
         )
 
         # Step 2: Compute the regression loss
         mask = timestep != 0
 
         loss = F.mse_loss(
-            pred_image_or_video[mask], target_latent[mask], reduction="mean"
-        )
+            pred_image_or_video[mask], target_latent[mask], reduction="mean")
 
         log_dict = {
-            "unnormalized_loss": F.mse_loss(
-                pred_image_or_video, target_latent, reduction="none"
-            )
-            .mean(dim=[1, 2, 3, 4])
-            .detach(),
+            "unnormalized_loss": F.mse_loss(pred_image_or_video, target_latent, reduction='none').mean(dim=[1, 2, 3, 4]).detach(),
             "timestep": timestep.float().mean(dim=1).detach(),
             "input": noisy_input.detach(),
             "output": pred_image_or_video.detach(),

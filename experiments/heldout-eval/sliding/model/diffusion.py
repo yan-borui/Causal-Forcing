@@ -28,16 +28,12 @@ class CausalDiffusion(BaseModel):
         self.guidance_scale = args.guidance_scale
         self.timestep_shift = getattr(args, "timestep_shift", 1.0)
         self.teacher_forcing = getattr(args, "teacher_forcing", False)
-
+        
         # Noise augmentation in teacher forcing, we add small noise to clean context latents
-        self.noise_augmentation_max_timestep = getattr(
-            args, "noise_augmentation_max_timestep", 0
-        )
+        self.noise_augmentation_max_timestep = getattr(args, "noise_augmentation_max_timestep", 0)
 
     def _initialize_models(self, args, device):
-        self.generator = WanDiffusionWrapper(
-            **getattr(args, "model_kwargs", {}), is_causal=True
-        )
+        self.generator = WanDiffusionWrapper(**getattr(args, "model_kwargs", {}), is_causal=True)
         self.generator.model.requires_grad_(True)
 
         self.text_encoder = WanTextEncoder()
@@ -45,7 +41,7 @@ class CausalDiffusion(BaseModel):
 
         self.vae = WanVAEWrapper()
         self.vae.requires_grad_(False)
-
+        
         self.scheduler = self.generator.get_scheduler()
         self.scheduler.timesteps = self.scheduler.timesteps.to(device)
 
@@ -55,7 +51,7 @@ class CausalDiffusion(BaseModel):
         conditional_dict: dict,
         unconditional_dict: dict,
         clean_latent: torch.Tensor,
-        initial_latent: torch.Tensor = None,
+        initial_latent: torch.Tensor = None
     ) -> Tuple[torch.Tensor, dict]:
         """
         Generate image/videos from noise and compute the DMD loss.
@@ -81,13 +77,13 @@ class CausalDiffusion(BaseModel):
             image_or_video_shape[0],
             image_or_video_shape[1],
             self.num_frame_per_block,
-            uniform_timestep=False,
+            uniform_timestep=False
         )
-        timestep = self.scheduler.timesteps[index].to(
-            dtype=self.dtype, device=self.device
-        )
+        timestep = self.scheduler.timesteps[index].to(dtype=self.dtype, device=self.device)
         noisy_latents = self.scheduler.add_noise(
-            clean_latent.flatten(0, 1), noise.flatten(0, 1), timestep.flatten(0, 1)
+            clean_latent.flatten(0, 1),
+            noise.flatten(0, 1),
+            timestep.flatten(0, 1)
         ).unflatten(0, (batch_size, num_frame))
         training_target = self.scheduler.training_target(clean_latent, noise, timestep)
 
@@ -99,36 +95,36 @@ class CausalDiffusion(BaseModel):
                 image_or_video_shape[0],
                 image_or_video_shape[1],
                 self.num_frame_per_block,
-                uniform_timestep=False,
+                uniform_timestep=False
             )
-            timestep_clean_aug = self.scheduler.timesteps[index_clean_aug].to(
-                dtype=self.dtype, device=self.device
-            )
+            timestep_clean_aug = self.scheduler.timesteps[index_clean_aug].to(dtype=self.dtype, device=self.device)
             clean_latent_aug = self.scheduler.add_noise(
                 clean_latent.flatten(0, 1),
                 noise.flatten(0, 1),
-                timestep_clean_aug.flatten(0, 1),
+                timestep_clean_aug.flatten(0, 1)
             ).unflatten(0, (batch_size, num_frame))
         else:
             clean_latent_aug = clean_latent
             timestep_clean_aug = None
         # Compute loss
-
+        
+        
         flow_pred, x0_pred = self.generator(
             noisy_image_or_video=noisy_latents,
             conditional_dict=conditional_dict,
             timestep=timestep,
             clean_x=clean_latent_aug if self.teacher_forcing else None,
-            aug_t=timestep_clean_aug if self.teacher_forcing else None,
+            aug_t=timestep_clean_aug if self.teacher_forcing else None
         )
         # loss = torch.nn.functional.mse_loss(flow_pred.float(), training_target.float())
         loss = torch.nn.functional.mse_loss(
-            flow_pred.float(), training_target.float(), reduction="none"
+            flow_pred.float(), training_target.float(), reduction='none'
         ).mean(dim=(2, 3, 4))
-        loss = loss * self.scheduler.training_weight(timestep).unflatten(
-            0, (batch_size, num_frame)
-        )
+        loss = loss * self.scheduler.training_weight(timestep).unflatten(0, (batch_size, num_frame))
         loss = loss.mean()
 
-        log_dict = {"x0": clean_latent.detach(), "x0_pred": x0_pred.detach()}
+        log_dict = {
+            "x0": clean_latent.detach(),
+            "x0_pred": x0_pred.detach()
+        }
         return loss, log_dict

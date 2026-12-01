@@ -13,5 +13,5 @@ __all__ = [
     "GAN",
     "SiD",
     "ODERegression",
-    "NaiveConsistency",
+    "NaiveConsistency"
 ]

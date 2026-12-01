@@ -1,5 +1,4 @@
 """Recompute the report's secondary analyses on CPU from the archived measurements."""
-
 import subprocess
 import sys
 from pathlib import Path
