@@ -23,4 +23,4 @@ cd experiments
 python course-reproduction/reproduce.py
 ```
 
-各实验目录保存逐视频分数、运行记录和样例。生成视频与大型数据归档见[实验数据 Release](https://github.com/yan-borui/Causal-Forcing/releases/tag/experiment-data)。
+各实验目录保存逐视频分数和运行记录。按提示词编号和种子在[视频归档索引](video-archives.csv)中查找压缩包，从[实验数据 Release](https://github.com/yan-borui/Causal-Forcing/releases/tag/experiment-data)下载并解压到 `experiments/`，即可恢复索引中列出的视频和潜在帧路径。仓库内也可直接查看[层段缩容样片](layer-budget-study/output/videos/)和[分层限额样片](hybrid-study/output/videos/086-hybrid_mid_deep.mp4)。
