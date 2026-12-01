@@ -1,0 +1,17 @@
+{
+  "all_layers": {
+    "decisions": 12240,
+    "additive_exceeds_native_max": 9553,
+    "changes_to_additive": 9553,
+    "cap_violations": 0,
+    "allocated_frames_missing": 0
+  },
+  "traced_events": 1224,
+  "excess_equals_displaced": 1224,
+  "extra_frame_reassignments": 0,
+  "effective_decreases": 0,
+  "prefix_violations": 0,
+  "recorded_binding": 1127,
+  "strict_spread_when_binding": 1127,
+  "recorded_source_losses": 0
+}

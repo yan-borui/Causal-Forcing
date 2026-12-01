@@ -1,0 +1,17 @@
+{
+  "largest_subject": [
+    1061,
+    1075,
+    1279
+  ],
+  "smallest_subject": [
+    1252,
+    1859
+  ],
+  "largest_motion_gap": [
+    1061,
+    1018,
+    1248,
+    1850
+  ]
+}

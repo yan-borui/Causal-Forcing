@@ -1,0 +1,49 @@
+--- a/wan/modules/causal_model.py
++++ b/wan/modules/causal_model.py
+@@ -404,8 +404,9 @@
+                 k, grid_sizes, freqs, start_frame=current_start_frame).type_as(v)
+ 
+             current_end = current_start + roped_query.shape[1]
+-            sink_tokens = self.sink_size * frame_seqlen
+-            sink_tokens_v = self.sink_size * frame_seqlen
++            sink_frames = self.cache_probe.sinks[self.probe_layer] if getattr(self, "cache_probe", None) else self.sink_size
++            sink_tokens = sink_frames * frame_seqlen
++            sink_tokens_v = sink_tokens
+             kv_cache_size = kv_cache["k"].shape[1]
+             num_new_tokens = roped_query.shape[1]
+             prev_local_end = kv_cache["local_end_index"].item()
+@@ -440,8 +441,14 @@
+             if self.PC.enable:
+                 _mkv_update_win_q(kv_cache, roped_query, R=self.PC.window)
+ 
++            if getattr(self, "cache_probe", None) is not None:
++                fresh = current_end > kv_cache["global_end_index"].item()
++                scheduled = current_start_frame in range(21, 123, 6)
++                if fresh and rolled_condition and not scheduled:
++                    raise ValueError("Physical overflow before scheduled compression")
++                rolled_condition = fresh and scheduled
+             if rolled_condition:
+-                if self.PC.enable and available_slots < num_new_tokens:
++                if self.PC.enable and (available_slots < num_new_tokens or getattr(self, "cache_probe", None) is not None):
+                     cached_len = prev_local_end
+                     K_existing = kv_cache["k"][:, :cached_len]
+                     V_existing = kv_cache["v"][:, :cached_len]
+@@ -505,6 +512,8 @@
+                         total_cap = max(total_cap, forced_sink + R_eff)
+                         total_cap = min(total_cap, cached_len_aug)
+                         top_c = max(0, total_cap - forced_sink - R_eff)
++                        if getattr(self, "cache_probe", None) is not None:
++                            top_c = self.cache_probe.history[self.probe_layer]
+                         keep_lists, protect_lists, topc_selected = _mkv_select_indices(
+                             fused, T=cached_len_aug, R_eff=R_eff,
+                             sink_tokens=forced_sink, top_c=top_c, device=K_aug.device,
+@@ -525,6 +534,9 @@
+                         )
+                         prev_local_end = kv_cache["local_end_index"].item()
+                         available_slots = kv_cache_size - prev_local_end
++                        if getattr(self, "cache_probe", None) is not None:
++                            self.cache_probe.record(self.probe_layer, current_start_frame, forced_sink,
++                                                    R_eff, len(topc_selected[0]), prev_local_end)
+                         new_tokens_integrated = True
+                 if not new_tokens_integrated and available_slots < num_new_tokens:
+                     need_evict = True

@@ -1,0 +1,7 @@
+{
+  "decisions": 10200,
+  "additive_exceeds_native_max": 7882,
+  "changes_to_additive": 7882,
+  "cap_violations": 0,
+  "allocated_frames_missing": 0
+}

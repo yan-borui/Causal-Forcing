@@ -1,0 +1,17 @@
+{
+  "source": "MovieGenVideoBench.txt",
+  "sampling_seed": 20261130,
+  "unique_source": 998,
+  "source_development_overlap": 0,
+  "selected_development_overlap": 0,
+  "eligible": {
+    "camera_motion": 28,
+    "indoor_or_low_light": 23,
+    "continuous_motion": 155
+  },
+  "selected": {
+    "camera_motion": 5,
+    "indoor_or_low_light": 5,
+    "continuous_motion": 10
+  }
+}

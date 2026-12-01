@@ -1,0 +1,5 @@
+method,videos,observations,first_V,first_A,first_U,visible,absent,uncertain,confirmed_pct,all_V,any_V,all_A
+causal_sliding,20,120,19,1,0,85,9,26,70.83333333333333,11,16,1
+attention,20,120,19,1,0,85,30,5,70.83333333333333,10,17,3
+capped,20,120,19,1,0,94,24,2,78.33333333333333,13,17,3
+causal_official_long,20,120,19,1,0,104,14,2,86.66666666666667,15,18,2

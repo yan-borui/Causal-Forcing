@@ -1,0 +1,6 @@
+method,videos,fully_visible,glimpsed,never_visible,visible_frames,frames,action_Y,action_N,action_U,target_Y,target_N,target_U
+causal_official_long,24,23,1,0,165,168,14,8,2,5,11,8
+causal_sliding,24,14,10,0,143,168,8,6,10,0,7,17
+attention,24,21,3,0,159,168,15,3,6,9,5,10
+mixture,24,17,6,1,146,168,11,5,8,4,7,13
+capped,24,15,9,0,150,168,17,4,3,3,4,17

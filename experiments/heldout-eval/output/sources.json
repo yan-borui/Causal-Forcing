@@ -1,0 +1,23 @@
+{
+  "archives": {
+    "deep": "quota-study-20261124",
+    "sliding": "causal-sliding-21",
+    "official": "causal-official-30"
+  },
+  "root": "${HOME}/projects/causal-forcing-repro",
+  "revisions": {
+    "Causal-Forcing": "52c39015bcb307da785b476822aefce4488ea342",
+    "VBench": "1039fe66d7aa2f4b214003ca2d35f5011c48bfee"
+  },
+  "weights": {
+    "causal_forcing.pt": {
+      "file": "${HOME}/projects/causal-forcing-repro/weights/chunkwise/causal_forcing.pt",
+      "bytes": 5676282643
+    },
+    "longvideo.pt": {
+      "file": "${HOME}/projects/causal-forcing-repro/weights/chunkwise/longvideo.pt",
+      "bytes": 17028883814
+    }
+  },
+  "wan_models": "${HOME}/projects/causal-forcing-repro/runs/quota-study-20261124/wan_models"
+}

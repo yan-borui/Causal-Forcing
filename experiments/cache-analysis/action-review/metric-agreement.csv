@@ -1,0 +1,7 @@
+criterion,metric,n_prompts,n_seeds,n_pairs,agreement
+action,subject_pct,8,13,37,0.484375
+action,musiq,8,13,37,0.3020833333333333
+action,flow_top5_px,8,13,37,0.5989583333333334
+target,subject_pct,8,9,15,0.4583333333333333
+target,musiq,8,9,15,0.375
+target,flow_top5_px,8,9,15,0.8020833333333334

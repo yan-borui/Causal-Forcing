@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1001,
+    "seed": 48001,
+    "source_line": 1,
+    "stratum": "continuous_motion",
+    "prompt": "A stylish woman walks down a Tokyo street filled with warm glowing neon and animated city signage. She wears a black leather jacket, a long red dress, and black boots, and carries a black purse. She wears sunglasses and red lipstick. She walks confidently and casually. The street is damp and reflective, creating a mirror effect of the colorful lights. Many pedestrians walk about."
+  },
+  {
+    "id": 1018,
+    "seed": 48018,
+    "source_line": 18,
+    "stratum": "camera_motion",
+    "prompt": "The camera follows behind a white vintage SUV with a black roof rack as it speeds up a steep dirt road surrounded by pine trees on a steep mountain slope, dust kicks up from it’s tires, the sunlight shines on the SUV as it speeds along the dirt road, casting a warm glow over the scene. The dirt road curves gently into the distance, with no other cars or vehicles in sight. The trees on either side of the road are redwoods, with patches of greenery scattered throughout. The car is seen from the rear following the curve with ease, making it seem as if it is on a rugged drive through the rugged terrain. The dirt road itself is surrounded by steep hills and mountains, with a clear blue sky above with wispy clouds."
+  },
+  {
+    "id": 1061,
+    "seed": 48061,
+    "source_line": 61,
+    "stratum": "continuous_motion",
+    "prompt": "An astronaut runs on the surface of the moon, the low angle shot shows the vast background of the moon, the movement is smooth and appears lightweight"
+  },
+  {
+    "id": 1075,
+    "seed": 48075,
+    "source_line": 75,
+    "stratum": "indoor_or_low_light",
+    "prompt": "Close up shot of a living flame wisp darting through a bustling fantasy market at night."
+  },
+  {
+    "id": 1078,
+    "seed": 48078,
+    "source_line": 78,
+    "stratum": "camera_motion",
+    "prompt": "A wide symmetrical shot of a painting in a museum. The camera zooms in close to the painting."
+  },
+  {
+    "id": 1103,
+    "seed": 48103,
+    "source_line": 103,
+    "stratum": "continuous_motion",
+    "prompt": "A man made of rocks walking in the forest, full-body shot."
+  },
+  {
+    "id": 1166,
+    "seed": 48166,
+    "source_line": 166,
+    "stratum": "indoor_or_low_light",
+    "prompt": "On a rural road in China, the sky is filled with stars at night, and the moon hangs high in the sky. The leaves and grass on both sides sway gently, intermittently, and slowly with the wind"
+  },
+  {
+    "id": 1186,
+    "seed": 48186,
+    "source_line": 186,
+    "stratum": "continuous_motion",
+    "prompt": "A large cat walks through a cabbage patch, picks a favorite, and flops down on top of it."
+  },
+  {
+    "id": 1247,
+    "seed": 48247,
+    "source_line": 247,
+    "stratum": "indoor_or_low_light",
+    "prompt": "A close-up shot of a person's face as he wakes up confused and disoriented in an abandoned bedroom."
+  },
+  {
+    "id": 1248,
+    "seed": 48248,
+    "source_line": 248,
+    "stratum": "continuous_motion",
+    "prompt": "Static camera shot. A dinasour running near some lions and chasing them away."
+  },
+  {
+    "id": 1252,
+    "seed": 48252,
+    "source_line": 252,
+    "stratum": "camera_motion",
+    "prompt": "Camera pan right. A crocodile sunbathing on a riverbank."
+  },
+  {
+    "id": 1279,
+    "seed": 48279,
+    "source_line": 279,
+    "stratum": "continuous_motion",
+    "prompt": "A bunny puts the bright moon on its back and flies into the distance."
+  },
+  {
+    "id": 1312,
+    "seed": 48312,
+    "source_line": 312,
+    "stratum": "continuous_motion",
+    "prompt": "Macro cinematography, slow motion shot: A sculptor's hands shape wet clay on a wheel, and as the wheel spins. Camera captures the tactile quality of the clay and the fluid motion of the sculptor’s hands."
+  },
+  {
+    "id": 1385,
+    "seed": 48385,
+    "source_line": 385,
+    "stratum": "continuous_motion",
+    "prompt": "a giant duck walks through the streets in Boston"
+  },
+  {
+    "id": 1432,
+    "seed": 48432,
+    "source_line": 432,
+    "stratum": "continuous_motion",
+    "prompt": "A first-person view of running upstairs in a hurry, with the person's feet visible as they take each step."
+  },
+  {
+    "id": 1532,
+    "seed": 48532,
+    "source_line": 532,
+    "stratum": "continuous_motion",
+    "prompt": "People jog, picnic, and play in a bustling urban park, with trails winding through the greenery and open spaces filled with the energy of city life."
+  },
+  {
+    "id": 1838,
+    "seed": 48838,
+    "source_line": 838,
+    "stratum": "indoor_or_low_light",
+    "prompt": "A zoom-out from a candle flame, gradually revealing the dimly lit room filled with flickering candles."
+  },
+  {
+    "id": 1842,
+    "seed": 48842,
+    "source_line": 842,
+    "stratum": "indoor_or_low_light",
+    "prompt": "A pull-out from the surface of a bubbling pot, revealing the busy kitchen around it."
+  },
+  {
+    "id": 1850,
+    "seed": 48850,
+    "source_line": 850,
+    "stratum": "camera_motion",
+    "prompt": "A tracking shot following a skateboarder performing tricks down a city street, keeping pace with their fluid movements."
+  },
+  {
+    "id": 1859,
+    "seed": 48859,
+    "source_line": 859,
+    "stratum": "camera_motion",
+    "prompt": "Tracking shot. Cinematic scene. A 19th century scuba diver runs down a busy street in New York City. The light is natural and warm, glinting off of the diver's suit. The diver's suit is burnished and old, held together with rusted bolts. The diver's helmet is round, with a black round glass porthole in the front. All around the diver, people walk down the street in period specific attire, such as large corset dresses with sweeping skirts, tailored suits, and top hats. The scene should feel joyful and amusing, heightening the thrill of the running diver."
+  }
+]

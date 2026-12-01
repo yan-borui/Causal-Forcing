@@ -1,0 +1,6 @@
+comparison,n_prompts,minus_two,minus_one,unchanged,plus_one,plus_two,delta_pp,ci_low_pp,ci_high_pp
+causal_generated_minus_reference,100,0,0,76,24,0,24.0,16.0,33.0
+self_generated_minus_reference,100,0,3,81,16,0,13.0,5.0,21.0
+causal_minus_self_reference,100,0,5,79,16,0,11.0,2.0,20.0
+causal_minus_self_generated,100,0,0,78,22,0,22.0,14.0,30.0
+change_in_causal_minus_self,100,0,11,69,18,2,11.0,-1.0,23.0

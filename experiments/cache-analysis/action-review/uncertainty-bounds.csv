@@ -1,0 +1,7 @@
+reference,criterion,pairs,confirmed_difference,min_difference,max_difference,min_pp,max_pp
+causal_sliding,action,24,9,-1,12,-4.166666666666667,50.0
+causal_sliding,target,24,3,-14,20,-58.333333333333336,83.33333333333333
+attention,action,24,2,-4,5,-16.666666666666668,20.833333333333332
+attention,target,24,-6,-16,11,-66.66666666666667,45.833333333333336
+mixture,action,24,6,-2,9,-8.333333333333334,37.5
+mixture,target,24,-1,-14,16,-58.333333333333336,66.66666666666667

@@ -1,0 +1,271 @@
+{
+  "means": [
+    {
+      "sample": "seed1",
+      "method": "attention",
+      "start": 0,
+      "subject_pp": 86.05920573075612,
+      "musiq": 66.17899258931477,
+      "flow": 44.57652437234227
+    },
+    {
+      "sample": "seed1",
+      "method": "attention",
+      "start": 10,
+      "subject_pp": 88.18772335847218,
+      "musiq": 65.93139902750652,
+      "flow": 48.241530420659466
+    },
+    {
+      "sample": "seed1",
+      "method": "attention",
+      "start": 20,
+      "subject_pp": 87.18952188889186,
+      "musiq": 67.041397412618,
+      "flow": 52.13170336821914
+    },
+    {
+      "sample": "seed1",
+      "method": "mixture",
+      "start": 0,
+      "subject_pp": 86.2613673011462,
+      "musiq": 65.61616897583008,
+      "flow": 45.647482628686525
+    },
+    {
+      "sample": "seed1",
+      "method": "mixture",
+      "start": 10,
+      "subject_pp": 87.07414716482162,
+      "musiq": 65.1377903620402,
+      "flow": 54.535289281028234
+    },
+    {
+      "sample": "seed1",
+      "method": "mixture",
+      "start": 20,
+      "subject_pp": 85.10534763336182,
+      "musiq": 64.38926982879639,
+      "flow": 57.17987739838629
+    },
+    {
+      "sample": "seed1",
+      "method": "capped",
+      "start": 0,
+      "subject_pp": 86.23630901177724,
+      "musiq": 65.88474496205647,
+      "flow": 45.962846527999965
+    },
+    {
+      "sample": "seed1",
+      "method": "capped",
+      "start": 10,
+      "subject_pp": 87.99754530191422,
+      "musiq": 65.83929220835368,
+      "flow": 49.222231495732494
+    },
+    {
+      "sample": "seed1",
+      "method": "capped",
+      "start": 20,
+      "subject_pp": 87.37270434697469,
+      "musiq": 65.66111437479655,
+      "flow": 49.62076400603926
+    },
+    {
+      "sample": "seed1",
+      "method": "causal_official_long",
+      "start": 0,
+      "subject_pp": 87.5874325633049,
+      "musiq": 69.88677914937337,
+      "flow": 27.880366341348445
+    },
+    {
+      "sample": "seed1",
+      "method": "causal_official_long",
+      "start": 10,
+      "subject_pp": 90.6757930914561,
+      "musiq": 68.80880006154378,
+      "flow": 23.71624755356382
+    },
+    {
+      "sample": "seed1",
+      "method": "causal_official_long",
+      "start": 20,
+      "subject_pp": 90.2572085460027,
+      "musiq": 69.86473973592122,
+      "flow": 24.123054352490716
+    },
+    {
+      "sample": "seed1",
+      "method": "causal_sliding",
+      "start": 0,
+      "subject_pp": 86.24144395192464,
+      "musiq": 65.1527608235677,
+      "flow": 36.417803633942384
+    },
+    {
+      "sample": "seed1",
+      "method": "causal_sliding",
+      "start": 10,
+      "subject_pp": 86.71740889549255,
+      "musiq": 64.13667011260986,
+      "flow": 25.72175719123727
+    },
+    {
+      "sample": "seed1",
+      "method": "causal_sliding",
+      "start": 20,
+      "subject_pp": 85.68569123744965,
+      "musiq": 62.508493741353355,
+      "flow": 28.963129117047487
+    },
+    {
+      "sample": "seed1",
+      "method": "starve_shallow",
+      "start": 0,
+      "subject_pp": 85.9808087348938,
+      "musiq": 65.33535798390706,
+      "flow": 46.01902141425176
+    },
+    {
+      "sample": "seed1",
+      "method": "starve_shallow",
+      "start": 10,
+      "subject_pp": 86.46537611881892,
+      "musiq": 63.443153063456215,
+      "flow": 63.44978295499263
+    },
+    {
+      "sample": "seed1",
+      "method": "starve_shallow",
+      "start": 20,
+      "subject_pp": 85.54276327292125,
+      "musiq": 64.35040855407715,
+      "flow": 63.79964452202311
+    },
+    {
+      "sample": "seed1",
+      "method": "starve_mid",
+      "start": 0,
+      "subject_pp": 86.39605889717738,
+      "musiq": 65.77959124247234,
+      "flow": 44.595428484275885
+    },
+    {
+      "sample": "seed1",
+      "method": "starve_mid",
+      "start": 10,
+      "subject_pp": 86.68270309766133,
+      "musiq": 66.95197327931722,
+      "flow": 52.3568996787071
+    },
+    {
+      "sample": "seed1",
+      "method": "starve_mid",
+      "start": 20,
+      "subject_pp": 86.33137245972951,
+      "musiq": 67.17474555969238,
+      "flow": 51.73433463533217
+    },
+    {
+      "sample": "seed1",
+      "method": "starve_deep",
+      "start": 0,
+      "subject_pp": 86.17611130078633,
+      "musiq": 65.74388726552327,
+      "flow": 45.404464603853626
+    },
+    {
+      "sample": "seed1",
+      "method": "starve_deep",
+      "start": 10,
+      "subject_pp": 86.95873965819676,
+      "musiq": 65.34697119394939,
+      "flow": 57.33418668221824
+    },
+    {
+      "sample": "seed1",
+      "method": "starve_deep",
+      "start": 20,
+      "subject_pp": 86.64724876483281,
+      "musiq": 66.57518418629964,
+      "flow": 56.06346023636024
+    },
+    {
+      "sample": "seed1",
+      "method": "alloc_entropy",
+      "start": 0,
+      "subject_pp": 86.19050681591034,
+      "musiq": 66.15132745107015,
+      "flow": 44.15563698282725
+    },
+    {
+      "sample": "seed1",
+      "method": "alloc_entropy",
+      "start": 10,
+      "subject_pp": 85.05215396483739,
+      "musiq": 64.98157533009847,
+      "flow": 58.288002910996305
+    },
+    {
+      "sample": "seed1",
+      "method": "alloc_entropy",
+      "start": 20,
+      "subject_pp": 86.56388719876607,
+      "musiq": 66.17814032236735,
+      "flow": 61.732181828987756
+    },
+    {
+      "sample": "seed1",
+      "method": "alloc_coverage",
+      "start": 0,
+      "subject_pp": 86.02637400229771,
+      "musiq": 65.57908980051677,
+      "flow": 46.73878941933314
+    },
+    {
+      "sample": "seed1",
+      "method": "alloc_coverage",
+      "start": 10,
+      "subject_pp": 86.72342797120412,
+      "musiq": 63.86113675435384,
+      "flow": 63.7851563128741
+    },
+    {
+      "sample": "seed1",
+      "method": "alloc_coverage",
+      "start": 20,
+      "subject_pp": 86.49039765199025,
+      "musiq": 65.39805094401042,
+      "flow": 67.66908513191883
+    },
+    {
+      "sample": "seed1",
+      "method": "alloc_causal",
+      "start": 0,
+      "subject_pp": 86.25970433155696,
+      "musiq": 66.13477675120036,
+      "flow": 43.834997333806264
+    },
+    {
+      "sample": "seed1",
+      "method": "alloc_causal",
+      "start": 10,
+      "subject_pp": 88.07957917451859,
+      "musiq": 66.18829917907715,
+      "flow": 51.12460692120001
+    },
+    {
+      "sample": "seed1",
+      "method": "alloc_causal",
+      "start": 20,
+      "subject_pp": 86.40020589033763,
+      "musiq": 66.41109371185303,
+      "flow": 50.67137625348215
+    }
+  ],
+  "winner": null,
+  "bootstrap_clusters": 12,
+  "bootstrap_draws": 20000
+}

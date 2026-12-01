@@ -1,0 +1,11 @@
+{
+  "n_videos": 80,
+  "generation_hours": 2.2595888714624257,
+  "scoring_hours": 0.3904913970717462,
+  "first_phase": "2026-11-30T23:11:14+08:00",
+  "last_phase": "2026-12-01T01:54:04+08:00",
+  "phase_elapsed_hours": 2.713888888888889,
+  "monitor_samples": 1954,
+  "peak_gpu_mib": 17856.0,
+  "peak_temperature_c": 76.0
+}

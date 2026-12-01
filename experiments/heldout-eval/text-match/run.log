@@ -1,0 +1,24 @@
+Command: ../.codex-build/course-clip/venv/Scripts/python.exe -B -X utf8 heldout-eval/text-match/evaluate.py --model-cache ../.codex-build/course-clip
+Environment: local CPU, FP32, 4 PyTorch threads. Versions and token counts are in raw/manifest.json.
+ViT-B/32, 20 original prompts, 2 multi-window texts
+ 1/20 prompts, M001, four videos, 8 s
+ 2/20 prompts, M018, four videos, 17 s
+ 3/20 prompts, M061, four videos, 28 s
+ 4/20 prompts, M075, four videos, 39 s
+ 5/20 prompts, M078, four videos, 49 s
+ 6/20 prompts, M103, four videos, 59 s
+ 7/20 prompts, M166, four videos, 69 s
+ 8/20 prompts, M186, four videos, 78 s
+ 9/20 prompts, M247, four videos, 89 s
+10/20 prompts, M248, four videos, 99 s
+11/20 prompts, M252, four videos, 114 s
+12/20 prompts, M279, four videos, 125 s
+13/20 prompts, M312, four videos, 138 s
+14/20 prompts, M385, four videos, 148 s
+15/20 prompts, M432, four videos, 161 s
+16/20 prompts, M532, four videos, 171 s
+17/20 prompts, M838, four videos, 182 s
+18/20 prompts, M842, four videos, 193 s
+19/20 prompts, M850, four videos, 203 s
+20/20 prompts, M859, four videos, 212 s
+Exit status: 0
