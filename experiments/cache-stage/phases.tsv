@@ -1,0 +1,56 @@
+2026-12-07T00:50:23+08:00	check-dev-D1-1	queued
+2026-12-07T00:50:23+08:00	check-dev-D1-1	admitted
+2026-12-07T00:50:23+08:00	check-dev-D1-1	generating
+2026-12-07T00:55:18+08:00	check-dev-D1-1	released 124
+2026-12-07T00:55:37+08:00	check-dev-D1-1	queued
+2026-12-07T00:55:37+08:00	check-dev-D1-1	admitted
+2026-12-07T00:55:37+08:00	check-dev-D1-1	generating
+2026-12-07T00:59:33+08:00	check-dev-D1-1	scoring
+2026-12-07T00:59:46+08:00	check-dev-D1-1	released 1
+2026-12-07T00:59:46+08:00	check-dev-D2-1	queued
+2026-12-07T00:59:46+08:00	check-dev-D2-1	admitted
+2026-12-07T00:59:46+08:00	check-dev-D2-1	generating
+2026-12-07T01:02:27+08:00	check-dev-D2-1	scoring
+2026-12-07T01:02:50+08:00	check-dev-D2-1	scored
+2026-12-07T01:02:51+08:00	check-dev-D2-1	released 0
+2026-12-07T01:02:51+08:00	first-dev-attention-12	queued
+2026-12-07T01:02:51+08:00	first-dev-attention-12	admitted
+2026-12-07T01:02:51+08:00	first-dev-attention-12	scoring
+2026-12-07T01:04:20+08:00	first-dev-attention-12	scored
+2026-12-07T01:04:20+08:00	first-dev-attention-12	released 0
+2026-12-07T01:04:20+08:00	first-dev-D2-12	queued
+2026-12-07T01:04:20+08:00	first-dev-D2-12	admitted
+2026-12-07T01:04:20+08:00	first-dev-D2-12	generating
+2026-12-07T01:27:16+08:00	first-dev-D2-12	scoring
+2026-12-07T01:28:41+08:00	first-dev-D2-12	scored
+2026-12-07T01:28:42+08:00	first-dev-D2-12	released 0
+2026-12-07T01:28:42+08:00	first-dev-S2-12	queued
+2026-12-07T01:28:42+08:00	first-dev-S2-12	admitted
+2026-12-07T01:28:42+08:00	first-dev-S2-12	generating
+2026-12-07T01:53:11+08:00	first-dev-S2-12	scoring
+2026-12-07T01:54:40+08:00	first-dev-S2-12	scored
+2026-12-07T01:54:41+08:00	first-dev-S2-12	released 0
+2026-12-07T01:54:41+08:00	first-dev-C1-12	queued
+2026-12-07T01:54:41+08:00	first-dev-C1-12	admitted
+2026-12-07T01:54:41+08:00	first-dev-C1-12	generating
+2026-12-07T02:19:27+08:00	first-dev-C1-12	scoring
+2026-12-07T02:20:58+08:00	first-dev-C1-12	scored
+2026-12-07T02:20:58+08:00	first-dev-C1-12	released 0
+2026-12-07T02:20:58+08:00	first-dev-D1-12	queued
+2026-12-07T02:20:58+08:00	first-dev-D1-12	admitted
+2026-12-07T02:20:58+08:00	first-dev-D1-12	generating
+2026-12-07T02:44:06+08:00	first-dev-D1-12	scoring
+2026-12-07T02:45:35+08:00	first-dev-D1-12	scored
+2026-12-07T02:45:36+08:00	first-dev-D1-12	released 0
+2026-12-07T02:45:36+08:00	next-dev-D2+C1_120-12	queued
+2026-12-07T02:45:36+08:00	next-dev-D2+C1_120-12	admitted
+2026-12-07T02:45:36+08:00	next-dev-D2+C1_120-12	generating
+2026-12-07T03:10:49+08:00	next-dev-D2+C1_120-12	scoring
+2026-12-07T03:12:20+08:00	next-dev-D2+C1_120-12	scored
+2026-12-07T03:12:20+08:00	next-dev-D2+C1_120-12	released 0
+2026-12-07T03:12:20+08:00	next-dev-S2_085-12	queued
+2026-12-07T03:12:20+08:00	next-dev-S2_085-12	admitted
+2026-12-07T03:12:20+08:00	next-dev-S2_085-12	generating
+2026-12-07T03:36:56+08:00	next-dev-S2_085-12	scoring
+2026-12-07T03:38:27+08:00	next-dev-S2_085-12	scored
+2026-12-07T03:38:28+08:00	next-dev-S2_085-12	released 0
